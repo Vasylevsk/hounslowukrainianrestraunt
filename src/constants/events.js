@@ -1,7 +1,7 @@
 import eventUsyk from '../assets/event/USYK.jpeg';
 import eventUkrainianCultural from '../assets/event/Ukrainian Cultural Event.jpeg';
 import eventVictoria from '../assets/event/victoria.png';
-import eventChristmas from '../assets/event/christmas2026.jpg';
+import eventChristmas from '../assets/event/festive-hero-christmas.jpg';
 import eventKupala from '../assets/event/kypala.jpeg';
 import eventIndependenceDay from '../assets/event/Ukrainian Independence Day Festival.jpeg';
 
@@ -18,8 +18,8 @@ export const EVENT_HIGHLIGHTS = [
     sortDate: '2026-09-05',
     href: 'https://www.eventbrite.co.uk/e/ukrainian-independence-day-festival-tickets-1997154116725',
     linkType: 'tickets',
-    badge: 'Tickets',
-    ended: false,
+    badge: 'Event ended',
+    ended: true,
   },
   {
     id: 'ukrainian-cultural',
@@ -70,14 +70,14 @@ export const EVENT_HIGHLIGHTS = [
   {
     id: 'christmas',
     image: eventChristmas,
-    alt: 'Christmas celebrations at Prosperity',
-    title: 'Christmas 2026',
-    subtitle: 'Festive evenings at Prosperity',
-    sortDate: '2025-12-20',
-    href: SOCIAL_LINKS.instagram,
-    linkType: 'instagram',
-    badge: 'Event ended',
-    ended: true,
+    alt: 'Christmas and New Year at Prosperity',
+    title: 'Christmas & New Year',
+    subtitle: '24 Dec · 26 Dec · dishes 25 Dec, 31 Dec, 7 Jan',
+    sortDate: '2026-12-24',
+    href: '/festive',
+    linkType: 'internal',
+    badge: 'Festive',
+    ended: false,
   },
 ];
 

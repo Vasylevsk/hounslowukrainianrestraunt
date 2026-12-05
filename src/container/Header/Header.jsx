@@ -44,15 +44,15 @@ const Header = () => {
   }, []);
 
   useEffect(() => {
-    const navbar = document.querySelector('.app__navbar');
-    if (!navbar) return undefined;
+    const chrome = document.querySelector('.site-top') || document.querySelector('.app__navbar');
+    if (!chrome) return undefined;
 
     const sync = () => {
-      document.documentElement.style.setProperty('--site-header-height', `${navbar.offsetHeight}px`);
+      document.documentElement.style.setProperty('--site-header-height', `${chrome.offsetHeight}px`);
     };
     sync();
     const ro = new ResizeObserver(sync);
-    ro.observe(navbar);
+    ro.observe(chrome);
     return () => ro.disconnect();
   }, []);
 

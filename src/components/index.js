@@ -9,6 +9,7 @@ import BookingForm from './BookingForm/BookingForm';
 import LoungePromo from './LoungePromo/LoungePromo';
 import SetLunchPopup from './SetLunchPopup/SetLunchPopup';
 import MatchDayPopup from './MatchDayPopup/MatchDayPopup';
+import FestiveTicker from './FestiveTicker/FestiveTicker';
 
 export {
   SubHeading,
@@ -22,4 +23,5 @@ export {
   LoungePromo,
   SetLunchPopup,
   MatchDayPopup,
+  FestiveTicker,
 };

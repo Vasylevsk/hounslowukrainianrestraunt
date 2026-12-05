@@ -137,6 +137,46 @@ export const SEO_BY_ROUTE = {
     title: `Content | ${SITE_NAME_SHORT}`,
     description: 'Staff content editor for Prosperity Ukrainian Restaurant. Not indexed by search engines.',
   },
+  '/festive': {
+    title: `Christmas & New Year | ${SITE_NAME}`,
+    description:
+      'Festive at Prosperity Twickenham: pre-order dishes for 25 Dec, 31 Dec and 7 Jan; Christmas Eve supper on 24 Dec; Kolyada with Synevyr on 26 Dec.',
+  },
+  '/festive/pre-order': {
+    title: `Festive dishes | ${SITE_NAME}`,
+    description:
+      'Festive dishes at Prosperity Twickenham for 25 December, 31 December and 7 January. Cold and hot dishes to collect.',
+  },
+  '/festive/christmas-eve': {
+    title: `Christmas Eve Supper | ${SITE_NAME}`,
+    description:
+      'Twelve lenten dishes on 24 December at Prosperity Twickenham. Takeaway for two £70, dinner in the restaurant £80. Call 07853 514567.',
+  },
+  '/festive/kolyada': {
+    title: `Kolyada Evening | ${SITE_NAME}`,
+    description:
+      'Kolyada with Synevyr on 26 December 2026 in Stodola hall at Prosperity Twickenham. From £70. Book on 07853 514567.',
+  },
+  '/ua': {
+    title: `Різдво і Новий рік | Prosperity`,
+    description:
+      'Святкові страви на 25, 31 грудня і 7 січня. Святвечір 24 грудня. Коляда з гуртом Synevyr 26 грудня. Twickenham TW1 3LP. Тел. 07853 514567.',
+  },
+  '/ua/zamovlennya': {
+    title: `Святкові страви | Prosperity`,
+    description:
+      'Святкові страви на 25 грудня, 31 грудня і 7 січня. Салати, рулети, холодець і гарячі страви. Тел. 07853 514567.',
+  },
+  '/ua/svyatvechir': {
+    title: `Різдвяна вечеря 24 грудня | Prosperity`,
+    description:
+      '12 пісних страв 24 грудня. Take away для двох £70, вечеря в ресторані £80. Twickenham TW1 3LP. Тел. 07853 514567.',
+  },
+  '/ua/kolyada': {
+    title: `Різдвяний вечір 26 грудня | Prosperity`,
+    description:
+      'Коляда з гуртом Synevyr у залі Stodola. 26 грудня 2026. Від £70. Бронювання: 07853 514567. Twickenham TW1 3LP.',
+  },
 };
 
 export function getSeoForPath(pathname) {

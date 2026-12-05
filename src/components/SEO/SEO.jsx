@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 
 import { useSiteContent } from '../../context/SiteContentContext';
 import { defaultWorkingHours } from '../../constants/siteDefaults';
+import { isFestiveUaPath } from '../../constants/festiveMenus';
 import {
   DEFAULT_DESCRIPTION,
   getDefaultDescription,
@@ -64,11 +65,14 @@ const SEO = () => {
     const url = `${origin}${pathname === '/' ? '/' : pathname}`;
     const { title, description } = getSeoForPath(pathname);
     const isHome = pathname === '/';
+    const isUk = isFestiveUaPath(pathname);
     const desc = isHome ? getDefaultDescription(workingHours) : description || DEFAULT_DESCRIPTION;
     const imageUrl = `${origin}/favicon.webp`;
     const hoursSpec = openingHoursSpecification(workingHours);
+    const lang = isUk ? 'uk' : 'en-GB';
 
     document.title = title;
+    document.documentElement.lang = lang;
 
     setMeta('description', desc);
     setMeta('keywords', KEYWORDS);
@@ -82,7 +86,7 @@ const SEO = () => {
     setMeta('og:title', title, true);
     setMeta('og:description', desc, true);
     setMeta('og:url', url, true);
-    setMeta('og:locale', 'en_GB', true);
+    setMeta('og:locale', isUk ? 'uk_UA' : 'en_GB', true);
     setMeta('og:image', imageUrl, true);
     setMeta('og:image:alt', `${SITE_NAME} logo`, true);
 
@@ -121,7 +125,7 @@ const SEO = () => {
         name: SITE_NAME,
         url: origin,
         publisher: { '@id': `${origin}/#restaurant` },
-        inLanguage: 'en-GB',
+        inLanguage: lang,
       });
     } else {
       const r = document.getElementById('seo-restaurant-jsonld');

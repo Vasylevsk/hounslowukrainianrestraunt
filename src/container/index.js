@@ -1,4 +1,5 @@
 import BanquetTeaser from './BanquetTeaser/BanquetTeaser';
+import FestiveTeaser from './FestiveTeaser/FestiveTeaser';
 import AboutUs from './AboutUs/AboutUs';
 import Booking from './Booking/Booking';
 import Chef from './Chef/Chef';
@@ -12,6 +13,7 @@ import SpecialMenu from './Menu/SpecialMenu';
 export {
   AboutUs,
   BanquetTeaser,
+  FestiveTeaser,
   Booking,
   Chef,
   FindUs,

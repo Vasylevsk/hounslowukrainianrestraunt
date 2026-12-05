@@ -1,0 +1,70 @@
+.festive-ticker {
+  height: 2.35rem;
+  overflow: hidden;
+  background: linear-gradient(90deg, #0a0a0a 0%, #16110a 50%, #0a0a0a 100%);
+  border-bottom: 1px solid rgba(220, 202, 135, 0.28);
+}
+
+.festive-ticker__link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: var(--color-golden);
+  text-decoration: none;
+}
+
+.festive-ticker__shift {
+  display: flex;
+  width: max-content;
+  animation: festive-ticker-move 36s linear infinite;
+}
+
+.festive-ticker__link:hover .festive-ticker__shift {
+  animation-play-state: paused;
+}
+
+.festive-ticker__track {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.festive-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0 1.6rem;
+  font-family: var(--font-alt);
+  font-size: 12px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.festive-ticker__item em {
+  font-style: normal;
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+@keyframes festive-ticker-move {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-ticker__shift {
+    animation: none;
+  }
+}
+
+.site-top {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.site-top .app__navbar {
+  position: relative;
+  top: auto;
+}

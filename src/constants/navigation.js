@@ -1,6 +1,7 @@
 import { LOUNGE_SHISHA_ENABLED } from './features';
 
 const ALL_NAV_LINKS = [
+  { label: 'Festive', to: '/festive', type: 'route' },
   { label: 'Menu', to: '/menu', type: 'route' },
   { label: 'Banquet', to: '/banquet', type: 'route' },
   { label: 'Lounge', to: '#lounge', type: 'anchor', loungeOnly: true },
