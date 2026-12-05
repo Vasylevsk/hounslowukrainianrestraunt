@@ -1,17 +1,17 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 
-import beer from '../../assets/drinks/lvivske-rizdviane.jpg';
+import beer from '../../assets/drinks/lvivske-christmas.jpg';
 import mulled from '../../assets/drinks/mulled-wine.jpg';
 import './SeasonalDrinks.css';
 
 const ITEMS = [
   {
-    name: 'Lvivske Rizdviane',
-    detail: 'Limited Christmas beer',
+    name: 'Lvivske Christmas',
+    detail: 'Limited holiday edition',
     price: '£6',
     image: beer,
-    alt: 'Bottle of Lvivske Rizdviane Christmas beer',
+    alt: 'Bottle of Lvivske Christmas beer',
   },
   {
     name: 'Mulled wine',

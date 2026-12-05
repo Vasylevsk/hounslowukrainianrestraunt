@@ -25,7 +25,7 @@ export const defaultDrinksMenu = [
   {
     title: 'Beer',
     items: [
-      { name: 'Lvivske Rizdviane', detail: 'Limited Christmas brew', price: '£6' },
+      { name: 'Lvivske Christmas', detail: 'Limited holiday edition', price: '£6' },
       { name: 'Obolon Light', detail: '4.5% · 500ml', price: '£6' },
       { name: 'Obolon Premium Lager', detail: '5.0% · 500ml', price: '£6' },
       { name: 'Lvivske Svitle', detail: '4.3% · 500ml', price: '£6' },

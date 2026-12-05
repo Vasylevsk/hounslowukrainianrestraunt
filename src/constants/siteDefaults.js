@@ -3,7 +3,7 @@
 import { defaultDrinksIntro, defaultDrinksMenu } from './drinksMenu';
 import menuDishImages, { ukrainianGalushkyGallery } from './menuImages';
 
-export const SITE_CONTENT_VERSION = 21;
+export const SITE_CONTENT_VERSION = 22;
 
 const img = (dishName) => ({ image: (dishName && menuDishImages[dishName]) || '' });
 
