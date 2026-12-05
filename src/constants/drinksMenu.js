@@ -25,6 +25,7 @@ export const defaultDrinksMenu = [
   {
     title: 'Beer',
     items: [
+      { name: 'Lvivske Rizdviane', detail: 'Limited Christmas brew', price: '£6' },
       { name: 'Obolon Light', detail: '4.5% · 500ml', price: '£6' },
       { name: 'Obolon Premium Lager', detail: '5.0% · 500ml', price: '£6' },
       { name: 'Lvivske Svitle', detail: '4.3% · 500ml', price: '£6' },
@@ -96,6 +97,7 @@ export const defaultDrinksMenu = [
   {
     title: 'Coffee & Hot Chocolate',
     items: [
+      { name: 'Mulled wine', detail: 'Hot spiced wine', price: '£5' },
       { name: 'Espresso', price: '£2.50' },
       { name: 'Double espresso', price: '£3' },
       { name: 'Americano', price: '£3.20' },

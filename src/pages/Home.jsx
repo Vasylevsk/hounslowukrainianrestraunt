@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 
 import { LOUNGE_SHISHA_ENABLED } from '../constants/features';
 import { LoungePromo } from '../components';
-import { AboutUs, BanquetTeaser, Chef, FindUs, FestiveTeaser, Gallery, Header, HumanitarianTeaser, SpecialMenu } from '../container';
+import { AboutUs, BanquetTeaser, Chef, FindUs, Gallery, Header, HumanitarianTeaser, SeasonalDrinks, SpecialMenu } from '../container';
 
 const Home = () => {
   useEffect(() => {
@@ -21,7 +21,7 @@ const Home = () => {
   return (
     <>
       <Header />
-      <FestiveTeaser />
+      <SeasonalDrinks />
       <SpecialMenu />
       <AboutUs />
       <BanquetTeaser />

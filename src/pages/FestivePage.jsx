@@ -270,7 +270,11 @@ const FestivePage = ({ locale }) => {
         <Sparks />
         <div className="festive-stage__content">
           <p className="festive-kicker festive-kicker--light">{isHub ? copy.hero.kicker : eventCopy.date}</p>
-          <h1 className="headtext__cormorant festive-hero__title">{eventCopy.title}</h1>
+          <h1 className={`headtext__cormorant festive-hero__title${eventCopy.titleLines ? ' festive-hero__title--stack' : ''}`}>
+            {eventCopy.titleLines
+              ? eventCopy.titleLines.map((line) => <span key={line}>{line}</span>)
+              : eventCopy.title}
+          </h1>
           <StarRule />
           {isHub ? <p className="festive-lead festive-lead--light">{copy.hero.lead}</p> : null}
           {isHub ? (

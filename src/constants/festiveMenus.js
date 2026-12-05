@@ -178,6 +178,7 @@ export const FESTIVE_COPY = {
     hero: {
       kicker: 'Prosperity · Twickenham',
       title: 'Christmas & New Year',
+      titleLines: ['Christmas', '& New Year'],
       lead: 'Festive dishes, Christmas Eve on the 24th, Kolyada on the 26th.',
     },
     invites: [
@@ -258,6 +259,7 @@ export const FESTIVE_COPY = {
     hero: {
       kicker: 'Prosperity · Twickenham',
       title: 'Різдво і Новий рік',
+      titleLines: ['Різдво', 'і Новий рік'],
       lead: 'Святкові страви на стіл, вечеря 24 грудня і коляда 26 грудня.',
     },
     invites: [
