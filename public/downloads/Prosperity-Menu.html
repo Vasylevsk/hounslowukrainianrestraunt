@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <title>Prosperity Ukrainian Restaurant — Menu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Upright:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #0C0C0C;
+      color: #fff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.5;
+    }
+
+    .sheet { background: #0C0C0C; }
+
+    /* Cover */
+    .cover {
+      position: relative;
+      min-height: 297mm;
+      padding: 22mm 20mm;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+      page-break-after: always;
+    }
+
+    .cover-glow {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% 18%, rgba(220, 202, 135, 0.14) 0%, transparent 62%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(220, 202, 135, 0.06) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .cover-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 150mm;
+      padding: 14mm 12mm;
+      border: 1px solid rgba(220, 202, 135, 0.28);
+      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0.2) 100%);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .cover-logo {
+      width: 52px;
+      height: 52px;
+      object-fit: contain;
+      margin: 0 auto 6mm;
+      opacity: 0.95;
+    }
+
+    .cover-brand {
+      font-family: 'Cormorant Upright', serif;
+      font-size: 34pt;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #DCCA87;
+      margin: 0 0 2mm;
+      line-height: 1.1;
+    }
+
+    .cover-type {
+      font-family: 'Cormorant Upright', serif;
+      font-size: 13pt;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.82);
+      margin: 0 0 4mm;
+    }
+
+    .cover-tagline {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 10pt;
+      letter-spacing: 0.06em;
+      color: #AAAAAA;
+      margin: 0 0 8mm;
+      font-style: italic;
+      text-transform: lowercase;
+    }
+
+    .cover-rule {
+      width: 42mm;
+      height: 1px;
+      margin: 0 auto 8mm;
+      background: linear-gradient(90deg, transparent, rgba(220, 202, 135, 0.75), transparent);
+    }
+
+    .cover-meta {
+      font-size: 9pt;
+      color: #AAAAAA;
+      line-height: 1.75;
+      letter-spacing: 0.03em;
+      margin: 0;
+    }
+
+    .cover-meta strong { color: #DCCA87; font-weight: 600; }
+
+    /* Sections */
+    .menu-part {
+      padding: 14mm 18mm 10mm;
+      page-break-before: always;
+    }
+
+    .menu-part:first-of-type { page-break-before: auto; }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 10mm;
+      page-break-after: avoid;
+    }
+
+    .eyebrow {
+      font-family: 'Cormorant Upright', serif;
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: capitalize;
+      color: #fff;
+      margin: 0 0 2mm;
+    }
+
+    .spoon {
+      display: block;
+      margin: 0 auto 3mm;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Upright', serif;
+      font-size: 28pt;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #DCCA87;
+      margin: 0 0 3mm;
+      line-height: 1.15;
+    }
+
+    .pill {
+      display: inline-block;
+      margin: 0 0 4mm;
+      padding: 1.2mm 4mm;
+      border: 1px solid rgba(220, 202, 135, 0.45);
+      border-radius: 999px;
+      background: rgba(220, 202, 135, 0.08);
+      font-size: 7.5pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #DCCA87;
+    }
+
+    .section-intro {
+      max-width: 130mm;
+      margin: 0 auto;
+      color: #AAAAAA;
+      font-size: 9pt;
+      line-height: 1.65;
+      letter-spacing: 0.02em;
+    }
+
+    /* Categories */
+    .category {
+      margin-bottom: 9mm;
+      break-inside: avoid-page;
+    }
+
+    .cat-head {
+      display: flex;
+      align-items: flex-end;
+      gap: 4mm;
+      margin-bottom: 4mm;
+      page-break-after: avoid;
+    }
+
+    .cat-title {
+      font-family: 'Cormorant Upright', serif;
+      font-size: 18pt;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #fff;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .cat-accent {
+      flex: 1;
+      max-width: 42mm;
+      height: 1px;
+      margin-bottom: 1.5mm;
+      background: linear-gradient(90deg, rgba(220, 202, 135, 0.55), transparent);
+      transform: skewX(-35deg);
+    }
+
+    .items {
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+    }
+
+    .items--compact {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5mm 8mm;
+    }
+
+    .item {
+      break-inside: avoid-page;
+      padding-bottom: 1mm;
+    }
+
+    .item--drink .item-desc--inline {
+      margin-top: -1mm;
+      padding-left: 0;
+    }
+
+    .row {
+      display: flex;
+      align-items: baseline;
+      gap: 2mm;
+      width: 100%;
+    }
+
+    .row-name {
+      font-weight: 600;
+      color: #DCCA87;
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+    }
+
+    .row-name--title { font-size: 10pt; }
+
+    .row--item .row-name { font-size: 10pt; }
+    .row--variant .row-name {
+      font-size: 8.5pt;
+      font-weight: 400;
+      color: #AAAAAA;
+    }
+
+    .row--variant .row-price {
+      font-size: 8.5pt;
+      color: #DCCA87;
+    }
+
+    .row-dots {
+      flex: 1;
+      min-width: 6mm;
+      border-bottom: 1px dotted rgba(220, 202, 135, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .row-price {
+      font-weight: 700;
+      color: #DCCA87;
+      white-space: nowrap;
+      font-size: 10pt;
+      letter-spacing: 0.03em;
+    }
+
+    .item-desc {
+      margin: 1mm 0 0;
+      padding-left: 0;
+      color: #AAAAAA;
+      font-size: 8.5pt;
+      line-height: 1.55;
+      letter-spacing: 0.02em;
+    }
+
+    .variant-list {
+      list-style: none;
+      margin: 1.5mm 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1mm;
+    }
+
+    /* Drinks table */
+    .drinks-table { margin-top: 1mm; }
+
+    .drinks-grid {
+      display: grid;
+      grid-template-columns: 1fr repeat(var(--cols), 16mm);
+      gap: 2mm 4mm;
+      align-items: start;
+    }
+
+    .drinks-grid--head {
+      padding-bottom: 2mm;
+      margin-bottom: 1mm;
+      border-bottom: 1px solid rgba(220, 202, 135, 0.22);
+    }
+
+    .drinks-grid--row {
+      padding: 2mm 0;
+      border-bottom: 1px solid rgba(220, 202, 135, 0.08);
+    }
+
+    .drinks-grid--row:last-child { border-bottom: none; }
+
+    .drinks-col-label {
+      font-size: 7pt;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(220, 202, 135, 0.65);
+      text-align: right;
+    }
+
+    .drinks-col-label--item { visibility: hidden; }
+
+    .drinks-item-cell { min-width: 0; }
+
+    .drink-name {
+      display: block;
+      font-weight: 600;
+      color: #DCCA87;
+      font-size: 9.5pt;
+      line-height: 1.35;
+    }
+
+    .drink-detail {
+      display: block;
+      margin-top: 0.5mm;
+      font-size: 8pt;
+      color: #AAAAAA;
+    }
+
+    .drinks-price {
+      text-align: right;
+      font-weight: 700;
+      color: #DCCA87;
+      font-size: 9.5pt;
+      white-space: nowrap;
+    }
+
+    .footer {
+      margin: 8mm 18mm 14mm;
+      padding-top: 4mm;
+      border-top: 1px solid rgba(220, 202, 135, 0.18);
+      text-align: center;
+      font-size: 7.5pt;
+      color: rgba(170, 170, 170, 0.85);
+      letter-spacing: 0.04em;
+      line-height: 1.6;
+    }
+
+    .footer-brand {
+      display: block;
+      margin-bottom: 1mm;
+      font-family: 'Cormorant Upright', serif;
+      font-size: 10pt;
+      letter-spacing: 0.12em;
+      color: #DCCA87;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <section class="cover">
+      <div class="cover-glow" aria-hidden="true"></div>
+      <div class="cover-frame">
+        <img class="cover-logo" src="data:image/png;base64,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" alt="" />
+        <h1 class="cover-brand">Prosperity</h1>
+        <p class="cover-type">Ukrainian Restaurant</p>
+        <p class="cover-tagline">where every dish has a soul</p>
+        <div class="cover-rule" aria-hidden="true"></div>
+        <p class="cover-meta">
+          <strong>59 York Street, Twickenham, TW1 3LP</strong><br />
+          020 4568 0606 · 07853 514567<br />
+          prosperityua.uk
+        </p>
+      </div>
+    </section>
+
+    <section class="menu-part menu-part--food">
+    <header class="section-head">
+      <p class="eyebrow">Our Menu</p>
+      <img class="spoon" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iMTAiIHZpZXdCb3g9IjAgMCA0MCAxMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMzLjUwMTQgOS41QzM3LjA4NDcgOS41IDM5Ljk5OTggNy40ODEyOSAzOS45OTk4IDQuOTk5OTVDMzkuOTk5OCAyLjUxODYxIDM3LjA4NDcgMC41IDMzLjUwMTQgMC41QzMwLjExMiAwLjUgMjcuMzIxOSAyLjMwNjM3IDI3LjAyOTggNC42MDE4SDIyLjM1MjdWMy42NTUyTC0wLjAwMDIxMzYyMyAzLjY1NTJWNi4zNDQ0NkwyMi4zNTI4IDYuMzQ0NDZWNS4zOTc5OEgyNy4wMjk5QzI3LjMyMjEgNy42OTM1MiAzMC4xMTIgOS41IDMzLjUwMTQgOS41Wk0yMS40ODk2IDUuNTQ4MzlMMC44NjMwNzkgNS41NDgzOVY0LjQ1MTYxSDIxLjQ4OTZWNS41NDgzOVpNMjcuODY2IDQuOTk5OTVDMjcuODY2IDIuOTU3NzggMzAuMzk0MiAxLjI5NjQgMzMuNTAxNSAxLjI5NjRDMzYuNjA4OCAxLjI5NjQgMzkuMTM3IDIuOTU3NzggMzkuMTM3IDQuOTk5OTVDMzkuMTM3IDcuMDQyMjIgMzYuNjA4OCA4LjcwMzcgMzMuNTAxNSA4LjcwMzdDMzAuMzk0MiA4LjcwMzcgMjcuODY2IDcuMDQyMjIgMjcuODY2IDQuOTk5OTVaIiBmaWxsPSIjRENDQTg3Ii8+Cjwvc3ZnPgo=" width="40" height="10" alt="" aria-hidden="true" />
+      <h1 class="section-title">Food Menu</h1>
+      
+      <p class="section-intro">Authentic Ukrainian cuisine in Twickenham - from borscht and varenyky to grilled meats and banosh. All prices in GBP. Dishes with options are listed below each item; ask our team if you need help choosing.</p>
+    </header>
+    <section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Starters</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item">
+    <span class="row-name">Salo with Black Bread</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£10</span>
+  </div><p class="item-desc">Pickled cucumber and Korean-style carrots.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Herring with Potatoes &amp; Pickles</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£12</span>
+  </div><p class="item-desc">Traditional cured herring served with boiled potatoes and pickles.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Pickled Assortment</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">Korean-style carrots, cucumber and mushrooms.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Cheese &amp; Meat Platter</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£13</span>
+  </div><p class="item-desc">Selection of cheeses and cured meats, served with adjika.</p></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Salads</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item">
+    <span class="row-name">Olivier Salad</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£7</span>
+  </div><p class="item-desc">Sausage, potatoes, carrots, pickled cucumber, egg, green peas, mayonnaise.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Beetroot Salad</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£8</span>
+  </div><p class="item-desc">Mixed greens, cucumber, beetroot, stuffed pepper, dressing, pistachios.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Warm Aubergine Salad</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">Mixed greens, cherry tomatoes, roasted aubergine, parmesan, dressing.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Warm Chicken Salad</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£11</span>
+  </div><p class="item-desc">Mixed greens, cherry tomatoes, cucumber, grilled chicken, mozzarella, dressing.</p></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Soups</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item">
+    <span class="row-name">Borscht with Salo &amp; Sour Cream</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">Chicken, beetroot, cabbage, carrots, potatoes. Served with salo, bread and onions.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Seasonal Vegetable Cream Soup with Bruschetta</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£8</span>
+  </div><p class="item-desc">Cauliflower, potatoes, carrot, onions and pumpkin, finished with sour cream.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Seasonal Traditional Okroshka</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">Cold kefir soup with fresh vegetables, herbs, eggs and tender meat.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Mixed Meat Solyanka</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£11</span>
+  </div><p class="item-desc">Ham, sausage, bacon, frankfurters, onion, olives and lemon.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Chanakhy</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£10</span>
+  </div><p class="item-desc">Pork, beef, beans, mushrooms and potatoes.</p></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Main Courses</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item">
+    <span class="row-name">Caramelised Chicken Steak</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£12</span>
+  </div><p class="item-desc">Marinated chicken fillet, served with salad.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Chicken Kyiv</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£17</span>
+  </div><p class="item-desc">Chicken fillet, herb butter, cheese, breadcrumbs, served with salad.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Verkhovyna-style Schnitzel</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£13</span>
+  </div><p class="item-desc">Pork in egg and breadcrumbs, served with salad.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Braised Pork Steak</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£15</span>
+  </div><p class="item-desc">Marinated pork neck fillet, served with salad.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">BBQ Roasted Ribs with Braised Cabbage</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£18</span>
+  </div></article><article class="item"><div class="row row--item">
+    <span class="row-name">Pork Shashlik</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£15</span>
+  </div><p class="item-desc">Grilled pork skewers, served with salad.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Pork Shank with Braised Cabbage</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£22</span>
+  </div><p class="item-desc">Slow-cooked pork shank with braised cabbage.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Black Pudding Sausage with Braised Cabbage</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£11</span>
+  </div></article><article class="item"><div class="row row--item">
+    <span class="row-name">Beef Steak with Salad</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£18</span>
+  </div></article><article class="item"><div class="row row--item">
+    <span class="row-name">Beef Liver Cutlets in Sour Cream Sauce</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£14</span>
+  </div><p class="item-desc">Served with salad and potatoes.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Chopped Lamb Cutlet</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£16</span>
+  </div><p class="item-desc">Served with potatoes and salad.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Bukovyna-style Lamb</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£18</span>
+  </div><p class="item-desc">Bone-in lamb with vegetables and brynza cheese.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Roasted Crispy Quail</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£17</span>
+  </div><p class="item-desc">Served with salad.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Crispy Fried Carp</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£17</span>
+  </div><p class="item-desc">Half carp fillet, served with sauce and salad.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Salmon in Creamy Spinach Sauce</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£18</span>
+  </div><p class="item-desc">Salmon fillet, spinach, double cream, served with salad.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Stuffed Cabbage Rolls with Mushroom Sauce</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">5 pieces. Cabbage, rice, pork &amp; beef mince, carrots, onion.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Vegetarian Stuffed Cabbage Rolls</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£8</span>
+  </div><p class="item-desc">5 pieces. Cabbage, potatoes, buckwheat, carrots, onion.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Party Platter for 6</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£80</span>
+  </div><p class="item-desc">Steak, sausages, chicken skewers, pork skewers, chicken wings, black pudding sausage, potatoes and braised cabbage.</p></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Dumplings &amp; Pancakes</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item row--name-only"><span class="row-name row-name--title">Varenyky</span></div><p class="item-desc">Served with fried onions &amp; pork cracklings or butter. Choice of sour cream, machanka sauce or carbonara sauce.</p><ul class="variant-list"><li><div class="row row--variant">
+    <span class="row-name">Potatoes &amp; cheese, 6 pcs</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£10</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">Cabbage, 6 pcs</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£10</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">Fish with special sauce, 5 pcs</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£15</span>
+  </div></li></ul></article><article class="item"><div class="row row--item">
+    <span class="row-name">Pelmeni, 18 pcs</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£13</span>
+  </div><p class="item-desc">Pork &amp; beef or chicken. Served with butter &amp; sour cream or machanka sauce.</p></article><article class="item"><div class="row row--item row--name-only"><span class="row-name row-name--title">Ukrainian Poltava Galushky</span></div><p class="item-desc">Traditional dumplings - choose your filling.</p><ul class="variant-list"><li><div class="row row--variant">
+    <span class="row-name">With seasonal vegetables</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£15</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">With braised meat</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£16</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">With veal meat</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£16</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">With seafood</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£18</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">With rabbit</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£19</span>
+  </div></li></ul></article><article class="item"><div class="row row--item">
+    <span class="row-name">Potato Pancakes, 5 pcs</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">Served with fried onions &amp; pork cracklings or sour cream.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Potato Pancakes in a Clay Pot</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£12</span>
+  </div><p class="item-desc">With mushrooms &amp; cheese, served with salad.</p></article><article class="item"><div class="row row--item row--name-only"><span class="row-name row-name--title">Stuffed Crepes (Benderyky), 3 pcs</span></div><ul class="variant-list"><li><div class="row row--variant">
+    <span class="row-name">With cabbage</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£7</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">With chicken &amp; mushroom sauce</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div></li></ul></article><article class="item"><div class="row row--item">
+    <span class="row-name">Knydli - Tender Potato Dumplings with Cheese, Dill and Mushroom Sauce</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Sides</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items items--compact">
+      <article class="item"><div class="row row--item">
+    <span class="row-name">Chips</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£4</span>
+  </div></article><article class="item"><div class="row row--item">
+    <span class="row-name">Rice</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£4</span>
+  </div></article><article class="item"><div class="row row--item">
+    <span class="row-name">Rustic Potatoes</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£5</span>
+  </div></article><article class="item"><div class="row row--item">
+    <span class="row-name">Potato Gratin or Mashed Potatoes</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£5</span>
+  </div></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Banosh</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item">
+    <span class="row-name">Banosh</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£6</span>
+  </div><p class="item-desc">Cornmeal with double cream, served with salad.</p></article><article class="item"><div class="row row--item row--name-only"><span class="row-name row-name--title">Banosh Add-ons</span></div><p class="item-desc">Add to your banosh.</p><ul class="variant-list"><li><div class="row row--variant">
+    <span class="row-name">With brynza cheese</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£3</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">With pork cracklings</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£3</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">With mushrooms</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£3</span>
+  </div></li></ul></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Sauces</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items items--compact">
+      <article class="item"><div class="row row--item">
+    <span class="row-name">Adjika</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£4</span>
+  </div></article><article class="item"><div class="row row--item">
+    <span class="row-name">BBQ Sauce</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£4</span>
+  </div></article><article class="item"><div class="row row--item">
+    <span class="row-name">Tartar Sauce</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£4</span>
+  </div></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Desserts</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item">
+    <span class="row-name">Crepes in Creamy Orange Sauce</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div></article><article class="item"><div class="row row--item">
+    <span class="row-name">Crepes with Cottage Cheese</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">With strawberry jam or sour cream.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Syrnyky (Cheese Pancakes)</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">With strawberry jam or sour cream.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Cherry dumplings (11 pieces boiled)</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div></article><article class="item"><div class="row row--item">
+    <span class="row-name">Steamed cherry dumplings (3 pieces)</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">Served with sour cream.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Dumplings with sweet cheese (9 pieces)</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div></article><article class="item"><div class="row row--item">
+    <span class="row-name">Cake of the Day</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">Ask your server for today's selection.</p></article>
+    </div>
+  </section>
+  </section>
+
+    <section class="menu-part menu-part--breakfast">
+    <header class="section-head">
+      <p class="eyebrow">Morning</p>
+      <img class="spoon" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iMTAiIHZpZXdCb3g9IjAgMCA0MCAxMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMzLjUwMTQgOS41QzM3LjA4NDcgOS41IDM5Ljk5OTggNy40ODEyOSAzOS45OTk4IDQuOTk5OTVDMzkuOTk5OCAyLjUxODYxIDM3LjA4NDcgMC41IDMzLjUwMTQgMC41QzMwLjExMiAwLjUgMjcuMzIxOSAyLjMwNjM3IDI3LjAyOTggNC42MDE4SDIyLjM1MjdWMy42NTUyTC0wLjAwMDIxMzYyMyAzLjY1NTJWNi4zNDQ0NkwyMi4zNTI4IDYuMzQ0NDZWNS4zOTc5OEgyNy4wMjk5QzI3LjMyMjEgNy42OTM1MiAzMC4xMTIgOS41IDMzLjUwMTQgOS41Wk0yMS40ODk2IDUuNTQ4MzlMMC44NjMwNzkgNS41NDgzOVY0LjQ1MTYxSDIxLjQ4OTZWNS41NDgzOVpNMjcuODY2IDQuOTk5OTVDMjcuODY2IDIuOTU3NzggMzAuMzk0MiAxLjI5NjQgMzMuNTAxNSAxLjI5NjRDMzYuNjA4OCAxLjI5NjQgMzkuMTM3IDIuOTU3NzggMzkuMTM3IDQuOTk5OTVDMzkuMTM3IDcuMDQyMjIgMzYuNjA4OCA4LjcwMzcgMzMuNTAxNSA4LjcwMzdDMzAuMzk0MiA4LjcwMzcgMjcuODY2IDcuMDQyMjIgMjcuODY2IDQuOTk5OTVaIiBmaWxsPSIjRENDQTg3Ii8+Cjwvc3ZnPgo=" width="40" height="10" alt="" aria-hidden="true" />
+      <h1 class="section-title">Breakfast</h1>
+      <span class="pill">Until 4:00 PM</span>
+      <p class="section-intro">Start your day the Ukrainian way - hearty plates, omelettes, skillets, and sweet finishes. All prices in GBP.</p>
+    </header>
+    <section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">House Breakfasts</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item">
+    <span class="row-name">Full House</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£14</span>
+  </div><p class="item-desc">Eggs x2, bacon x2, sausages x2, black pudding x2, potato pancakes x2, mushrooms, tomatoes, beans, toast.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Green House</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£10</span>
+  </div><p class="item-desc">Potato pancakes x2, mushrooms, beans, tomatoes, toast.</p></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Omelette</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item row--name-only"><span class="row-name row-name--title">Omelette</span></div><p class="item-desc">Served with chips or potato pancakes x2.</p><ul class="variant-list"><li><div class="row row--variant">
+    <span class="row-name">With cheese</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£10</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">With ham</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£11</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">With salmon</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£13</span>
+  </div></li></ul></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Skillets &amp; Eggs</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item">
+    <span class="row-name">Cossack Strength Skillet</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£12</span>
+  </div><p class="item-desc">Potatoes, bacon, sausage, tomatoes, eggs, greens.</p></article><article class="item"><div class="row row--item row--name-only"><span class="row-name row-name--title">Nobleman's Egg</span></div><p class="item-desc">Bruschetta x2, poached eggs x2, rocket, hollandaise sauce.</p><ul class="variant-list"><li><div class="row row--variant">
+    <span class="row-name">With mushrooms</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">With bacon</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£11</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">With salmon</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£13</span>
+  </div></li></ul></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Pancakes / Benderyky</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item row--name-only"><span class="row-name row-name--title">Pancakes / Benderyky</span></div><ul class="variant-list"><li><div class="row row--variant">
+    <span class="row-name">With cabbage, 3 pcs</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£7</span>
+  </div></li><li><div class="row row--variant">
+    <span class="row-name">With chicken &amp; mushroom sauce, 3 pcs</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div></li></ul></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Burgers &amp; More</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item">
+    <span class="row-name">Burger + Chips</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£14</span>
+  </div><p class="item-desc">Cheese, green salad, tomato, pickled cucumber or caramelised onion. Chicken or beef.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Cheburaky</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£7</span>
+  </div><p class="item-desc">With minced pork and chicken.</p></article>
+    </div>
+  </section><section class="category">
+    <div class="cat-head">
+      <h2 class="cat-title">Desserts</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item"><div class="row row--item">
+    <span class="row-name">Pancakes in Orange Sauce with Ice Cream</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">3 pieces.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Pancakes with Cottage Cheese</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">2 pieces. Served with strawberry jam or sour cream.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Syrnyky (Cheese Pancakes)</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">3 pieces. Served with strawberry jam or sour cream.</p></article><article class="item"><div class="row row--item">
+    <span class="row-name">Cherry Dumplings</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div></article><article class="item"><div class="row row--item">
+    <span class="row-name">Cake of the Day</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£9</span>
+  </div><p class="item-desc">Ask your server for today's selection.</p></article>
+    </div>
+  </section>
+  </section>
+
+    <section class="menu-part menu-part--drinks">
+    <header class="section-head">
+      <p class="eyebrow">Bar</p>
+      <img class="spoon" src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iMTAiIHZpZXdCb3g9IjAgMCA0MCAxMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTMzLjUwMTQgOS41QzM3LjA4NDcgOS41IDM5Ljk5OTggNy40ODEyOSAzOS45OTk4IDQuOTk5OTVDMzkuOTk5OCAyLjUxODYxIDM3LjA4NDcgMC41IDMzLjUwMTQgMC41QzMwLjExMiAwLjUgMjcuMzIxOSAyLjMwNjM3IDI3LjAyOTggNC42MDE4SDIyLjM1MjdWMy42NTUyTC0wLjAwMDIxMzYyMyAzLjY1NTJWNi4zNDQ0NkwyMi4zNTI4IDYuMzQ0NDZWNS4zOTc5OEgyNy4wMjk5QzI3LjMyMjEgNy42OTM1MiAzMC4xMTIgOS41IDMzLjUwMTQgOS41Wk0yMS40ODk2IDUuNTQ4MzlMMC44NjMwNzkgNS41NDgzOVY0LjQ1MTYxSDIxLjQ4OTZWNS41NDgzOVpNMjcuODY2IDQuOTk5OTVDMjcuODY2IDIuOTU3NzggMzAuMzk0MiAxLjI5NjQgMzMuNTAxNSAxLjI5NjRDMzYuNjA4OCAxLjI5NjQgMzkuMTM3IDIuOTU3NzggMzkuMTM3IDQuOTk5OTVDMzkuMTM3IDcuMDQyMjIgMzYuNjA4OCA4LjcwMzcgMzMuNTAxNSA4LjcwMzdDMzAuMzk0MiA4LjcwMzcgMjcuODY2IDcuMDQyMjIgMjcuODY2IDQuOTk5OTVaIiBmaWxsPSIjRENDQTg3Ii8+Cjwvc3ZnPgo=" width="40" height="10" alt="" aria-hidden="true" />
+      <h1 class="section-title">Drinks</h1>
+      <p class="section-intro">Ukrainian beers, wines, horilka, and bar favourites.</p>
+    </header>
+    <section class="category category--drinks">
+    <div class="cat-head">
+      <h2 class="cat-title">Beer</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items items--compact">
+      <article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Obolon Light</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£6</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">4.5% · 500ml</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Obolon Premium Lager</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£6</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">5.0% · 500ml</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Lvivske Svitle</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£6</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">4.3% · 500ml</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Lvivske Myagke</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£6</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">4.2% · 450ml</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Lvivske 1715</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£6</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">4.5% · 450ml</span></p>
+          </article>
+    </div>
+  </section><section class="category category--drinks">
+    <div class="cat-head">
+      <h2 class="cat-title">Mykulyn Draught Beer</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items">
+      <article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Honey Lager</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£7.50</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">5.8%</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Lager</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£7</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">4.3%</span></p>
+          </article>
+    </div>
+  </section><section class="category category--drinks">
+      <div class="cat-head">
+        <h2 class="cat-title">Wine</h2>
+        <span class="cat-accent" aria-hidden="true"></span>
+      </div>
+      <div class="drinks-table"><div class="drinks-grid drinks-grid--head" style="--cols:2">
+      <span class="drinks-col-label drinks-col-label--item"></span>
+      <span class="drinks-col-label">Glass</span><span class="drinks-col-label">Bottle</span>
+    </div><div class="drinks-grid drinks-grid--row" style="--cols:2">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Koblevo Stefania</span>
+            <span class="drink-detail">Semi-dry red</span>
+          </div>
+          <span class="drinks-price">£7.50</span><span class="drinks-price">£22</span>
+        </div><div class="drinks-grid drinks-grid--row" style="--cols:2">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Koblevo White</span>
+            <span class="drink-detail">Semi-dry white</span>
+          </div>
+          <span class="drinks-price">£7.50</span><span class="drinks-price">£22</span>
+        </div><div class="drinks-grid drinks-grid--row" style="--cols:2">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Koblevo Rose</span>
+            <span class="drink-detail">Semi-dry rosé</span>
+          </div>
+          <span class="drinks-price">£7.50</span><span class="drinks-price">£22</span>
+        </div><div class="drinks-grid drinks-grid--row" style="--cols:2">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Villa Tinta Merlot</span>
+            <span class="drink-detail">Dry red</span>
+          </div>
+          <span class="drinks-price">£8.50</span><span class="drinks-price">£28</span>
+        </div><div class="drinks-grid drinks-grid--row" style="--cols:2">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Odessa Black</span>
+            <span class="drink-detail">Dry red</span>
+          </div>
+          <span class="drinks-price">£8.50</span><span class="drinks-price">£28</span>
+        </div><div class="drinks-grid drinks-grid--row" style="--cols:2">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Artania White</span>
+            <span class="drink-detail">Dry white</span>
+          </div>
+          <span class="drinks-price">£10</span><span class="drinks-price">£32</span>
+        </div><div class="drinks-grid drinks-grid--row" style="--cols:2">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Artania Red</span>
+            <span class="drink-detail">Dry red</span>
+          </div>
+          <span class="drinks-price">£10</span><span class="drinks-price">£32</span>
+        </div></div>
+    </section><section class="category category--drinks">
+      <div class="cat-head">
+        <h2 class="cat-title">Sparkling Wine</h2>
+        <span class="cat-accent" aria-hidden="true"></span>
+      </div>
+      <div class="drinks-table"><div class="drinks-grid drinks-grid--head" style="--cols:1">
+      <span class="drinks-col-label drinks-col-label--item"></span>
+      <span class="drinks-col-label">Bottle</span>
+    </div><div class="drinks-grid drinks-grid--row" style="--cols:1">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Oreanda Brut White</span>
+            
+          </div>
+          <span class="drinks-price">£48</span>
+        </div><div class="drinks-grid drinks-grid--row" style="--cols:1">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Premium Oreanda Crystal Brut</span>
+            <span class="drink-detail">Dry white</span>
+          </div>
+          <span class="drinks-price">£55</span>
+        </div></div>
+    </section><section class="category category--drinks">
+      <div class="cat-head">
+        <h2 class="cat-title">Horilka - Vodka</h2>
+        <span class="cat-accent" aria-hidden="true"></span>
+      </div>
+      <div class="drinks-table"><div class="drinks-grid drinks-grid--head" style="--cols:2">
+      <span class="drinks-col-label drinks-col-label--item"></span>
+      <span class="drinks-col-label">25ml</span><span class="drinks-col-label">50ml</span>
+    </div><div class="drinks-grid drinks-grid--row" style="--cols:2">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Harvest Day</span>
+            <span class="drink-detail">40%</span>
+          </div>
+          <span class="drinks-price">£3.50</span><span class="drinks-price">£6.50</span>
+        </div><div class="drinks-grid drinks-grid--row" style="--cols:2">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Nemiroff</span>
+            <span class="drink-detail">40%</span>
+          </div>
+          <span class="drinks-price">£3.50</span><span class="drinks-price">£6.50</span>
+        </div><div class="drinks-grid drinks-grid--row" style="--cols:2">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Nemiroff Honey Pepper</span>
+            <span class="drink-detail">40%</span>
+          </div>
+          <span class="drinks-price">£4</span><span class="drinks-price">£7</span>
+        </div><div class="drinks-grid drinks-grid--row" style="--cols:2">
+          <div class="drinks-item-cell">
+            <span class="drink-name">Khortytsa</span>
+            <span class="drink-detail">40%</span>
+          </div>
+          <span class="drinks-price">£3.50</span><span class="drinks-price">£6.50</span>
+        </div></div>
+    </section><section class="category category--drinks">
+    <div class="cat-head">
+      <h2 class="cat-title">Soft Drinks</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items items--compact">
+      <article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Zhivchyk Apple</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£8</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">1L</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Apple, orange or tomato juice</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£8</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">1L</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Kvass Taras</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£5</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">0.5L</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Cola, Sprite, Fanta, 7Up</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£3.50</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">0.33L</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Zhivchyk Apple</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£3</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">0.25L</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Apple, orange or tomato juice</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£3</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">0.25L</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Apple or tomato juice</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£4</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">0.5L</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Sparkling water</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£2.50</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">0.5L</span></p>
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Still water</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£2.50</span>
+  </div>
+            <p class="item-desc item-desc--inline"><span class="drink-detail">0.5L</span></p>
+          </article>
+    </div>
+  </section><section class="category category--drinks">
+    <div class="cat-head">
+      <h2 class="cat-title">Tea</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items items--compact">
+      <article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Tea</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£3.20</span>
+  </div>
+            
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Herbal tea</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£4.20</span>
+  </div>
+            
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Herbal tea pot</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£7</span>
+  </div>
+            
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Iced tea</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£4</span>
+  </div>
+            
+          </article>
+    </div>
+  </section><section class="category category--drinks">
+    <div class="cat-head">
+      <h2 class="cat-title">Coffee &amp; Hot Chocolate</h2>
+      <span class="cat-accent" aria-hidden="true"></span>
+    </div>
+    <div class="items items--compact">
+      <article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Espresso</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£2.50</span>
+  </div>
+            
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Double espresso</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£3</span>
+  </div>
+            
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Americano</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£3.20</span>
+  </div>
+            
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">White americano</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£3.50</span>
+  </div>
+            
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Cappuccino</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£4.20</span>
+  </div>
+            
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Latte</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£4.40</span>
+  </div>
+            
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Hot chocolate</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£4.20</span>
+  </div>
+            
+          </article><article class="item item--drink">
+            <div class="row row--item">
+    <span class="row-name">Iced coffee</span>
+    <span class="row-dots" aria-hidden="true"></span>
+    <span class="row-price">£4.80</span>
+  </div>
+            
+          </article>
+    </div>
+  </section>
+  </section>
+
+    <footer class="footer">
+      <span class="footer-brand">PROSPERITY</span>
+      All prices in GBP · 4 July 2026 · Subject to change. Ask our team about daily specials and allergens.
+    </footer>
+  </div>
+</body>
+</html>
